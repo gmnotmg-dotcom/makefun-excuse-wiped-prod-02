@@ -1,27 +1,25 @@
-#!/usr/bin/env python3
-"""make.fun entry: The Excuse You Blurt Out After Wiping Production.
+"""make.fun entry for the bounty "The Excuse You Blurt Out After Wiping Production".
 
-Writes one line (<=140 chars, valid UTF-8) to /output/entry.txt.
-Deterministic, standard library only. No trailing newline: the gate
-counts characters, so the file holds exactly the spoken line.
+This program writes a single one-liner excuse (at most 140 characters,
+valid UTF-8) to /output/entry.txt. It is deterministic, uses only the
+Python 3 standard library, and produces no extra output files.
 """
 
 import os
 
-LINE = "Wait, I just dropped prod \u2014 but the tab said localhost, I swear."
+# The one-liner excuse: the classic mix-up between the production
+# database and the local development tab.
+LINE = "Wait, I just dropped prod — but the tab said localhost, I swear."
 
 
 def main() -> None:
     text = LINE
-    assert 1 <= len(text) <= 140, "line must be 1-140 characters"
-    assert text.strip(), "line must not be only whitespace"
-    text.encode("utf-8")  # gate: valid UTF-8
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    assert 1 <= len(text) <= 140
+    assert text.strip()
+    text.encode("utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
-    # Print for local visibility only; the sandbox grade reads
-    # /output/entry.txt, not stdout.
     print(text)
 
 
