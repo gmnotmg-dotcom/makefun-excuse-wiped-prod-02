@@ -9,6 +9,9 @@ import os
 
 # The one-liner excuse: the classic mix-up between the production
 # database and the local development tab.
+# Note: the em dash (U+2014) is a single character, so it costs one slot
+# in the 1-140 character gate, and the file is written with no trailing
+# newline, so the byte length is exactly len(text) with nothing extra.
 LINE = "Wait, I just dropped prod — but the tab said localhost, I swear."
 
 
